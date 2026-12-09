@@ -1,0 +1,17 @@
+; b12: 2 robots, 6 orders, capacity 2. 4 doors.
+#############
+#N..#..O#...#
+#.b.#B..+L..#
+#...#...#...#
+###+###+###+#
+#...........#
+#...1.....2.#
+#############
+order B
+order L
+order L
+order L
+order L
+order N
+capacity 2
+max_steps 326

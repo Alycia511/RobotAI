@@ -1,0 +1,7 @@
+; level1/01_crossing: Two robots, two orders, and their routes cross in the courtyard.
+##########
+#1......B#
+#........#
+#........#
+#2......A#
+##########

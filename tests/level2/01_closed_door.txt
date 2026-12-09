@@ -1,0 +1,10 @@
+; level2/01_closed_door: The short way is door 1, but it is closed. The robot only finds out when it sees it.
+#################
+#1..............#
+#...............#
+#####+#######...#
+#...........#...#
+#..A........+...#
+#...........#...#
+#################
+closed 1

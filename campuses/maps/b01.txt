@@ -1,0 +1,14 @@
+; b01: 1 robot, 4 orders, capacity 1. 4 doors.
+###########
+#.........#
+#...G#.X..#
+#+##+#+#+##
+#.........#
+#.........#
+#.1.......#
+###########
+order G
+order X
+order X
+order X
+max_steps 360

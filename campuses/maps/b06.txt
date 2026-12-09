@@ -1,0 +1,15 @@
+; b06: 1 robot, 4 orders, capacity 1, orders arrive over time. 6 doors.
+################
+#....#..K.#....#
+#....#....+....#
+#.QO.#....#...H#
+#++###+#+###+###
+#..............#
+#..............#
+#...1..........#
+################
+order K from 38
+order H from 39
+order Q from 47
+order H from 65
+max_steps 510

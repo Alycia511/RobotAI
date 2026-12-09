@@ -1,0 +1,28 @@
+; b85: 3 robots, 9 orders, capacity 2, orders arrive over time. 12 doors.
+#############
+#...#...+...#
+#..O#...#...#
+#+#+#########
+#.D.#b..#b..#
+#...+...#I..#
+###+##+###+##
+#S..#..G#...#
+#.O.+...#.Z.#
+###+###+##+##
+#...........#
+##.####+#####
+#...........#
+#...........#
+#.1...2.3...#
+#############
+order I from 5
+order Z from 6
+order Z from 6
+order S from 10
+order I from 24
+order I from 27
+order Z from 42
+order G from 48
+order I from 61
+capacity 2
+max_steps 451

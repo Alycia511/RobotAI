@@ -1,0 +1,19 @@
+; b70: 3 robots, 6 orders, capacity 1, orders arrive over time, some orders are for one robot only. 5 doors.
+#############
+#...#...#...#
+#.T.+..G#...#
+###.##+######
+#F..#...#...#
+#..O+.N.#..O#
+##+###+####.#
+#...........#
+#...........#
+#.1...2...3.#
+#############
+order T robot 1 from 8
+order G robot 1 from 10
+order T from 16
+order G robot 1 from 17
+order N from 17
+order N robot 1 from 23
+max_steps 285

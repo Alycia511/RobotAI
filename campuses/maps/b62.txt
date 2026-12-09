@@ -1,0 +1,23 @@
+; b62: 2 robots, 5 orders, capacity 2, orders arrive over time, some orders are for one robot only. 11 doors.
+################
+#........F#..B.#
+#.K..#....#....#
+#....#....#....#
+###+####++###+##
+#..............#
+#+#####+######+#
+#....+....#G...#
+#....#....#....#
+#.E..#...Z#....#
+##+####+######+#
+#..............#
+#..............#
+#...1.2........#
+################
+order Z from 2
+order Z from 3
+order G robot 2 from 9
+order F from 40
+order F robot 1 from 61
+capacity 2
+max_steps 473

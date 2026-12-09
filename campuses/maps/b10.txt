@@ -1,0 +1,14 @@
+; b10: 1 robot, 4 orders, capacity 1. 3 doors.
+#########
+#...#..T#
+#...#...#
+#..Y+...#
+#+#.###+#
+#.......#
+#.....1.#
+#########
+order T
+order T
+order Y
+order Y
+max_steps 318

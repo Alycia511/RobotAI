@@ -1,0 +1,28 @@
+; b30: 4 robots, 8 orders, capacity 2, orders arrive over time, some orders are for one robot only. 11 doors.
+################
+#....#....#RRRR#
+#....#....#RRRR#
+#....+...S#RRRR#
+###+##+#####+###
+#..............#
+##.#+#.####++###
+#....#..H.#.K..#
+#....#....#....#
+#....#....#....#
+####+####+###+.#
+#..............#
+####+###########
+#..............#
+#..............#
+#...1.2.3.4....#
+################
+order S robot 2 from 12
+order H robot 2 from 15
+order H robot 4 from 28
+order K from 34
+order S robot 1 from 39
+order H from 45
+order S robot 3 from 53
+order H from 55
+capacity 2
+max_steps 476

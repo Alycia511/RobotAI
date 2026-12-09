@@ -1,0 +1,9 @@
+; level2/02_three_doors: Doors 1 and 2 are closed. Remember each one you find, and keep looking.
+###################
+#1................#
+#.................#
+###+#####+#####+###
+#.................#
+#A................#
+###################
+closed 1 2

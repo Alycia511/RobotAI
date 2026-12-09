@@ -1,0 +1,18 @@
+; b25: 3 robots, 5 orders, capacity 2, orders arrive over time. 12 doors.
+#####################
+#....+.........#....#
+#.G..#..Y.#.O..#....#
+#+##+###+########+###
+#...A#....#.O..+...O#
+#....+..F.#....#....#
+#+##+###+##+######+##
+#...................#
+#...1.2.....3.......#
+#####################
+order Y from 10
+order G from 11
+order G from 12
+order A from 13
+order F from 19
+capacity 2
+max_steps 257

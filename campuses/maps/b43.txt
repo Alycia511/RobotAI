@@ -1,0 +1,25 @@
+; b43: 3 robots, 9 orders, capacity 1, some orders are for one robot only. 14 doors.
+#####################
+#..K.#...O#RRRR#....#
+#b...#..Y.#RRRR#....#
+####+####+#+#.###.###
+#...................#
+####+###++###+##+####
+#....#O..L#OD..#.Q..#
+#.O..+....#....#....#
+##+###+####+##.###+##
+#...................#
+###############+#####
+#...................#
+#.....1...2...3.....#
+#####################
+order D
+order D robot 1
+order K
+order K robot 2
+order K robot 3
+order L
+order Q
+order Y
+order Y
+max_steps 502

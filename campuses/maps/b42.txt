@@ -1,0 +1,26 @@
+; b42: 3 robots, 10 orders, capacity 2, some orders are for one robot only. 8 doors.
+#####################
+#....#.........#.O..#
+#....#....#....#....#
+######+#########+##+#
+#...b#X...#....#....#
+#..SO#....#.O.....O.#
+###+##+#+#####+####.#
+#...................#
+#+####.##############
+#...................#
+#...................#
+#.........1...2...3.#
+#####################
+order S
+order S
+order S
+order S
+order S robot 1
+order S robot 2
+order S robot 3
+order X
+order X
+order X robot 3
+capacity 2
+max_steps 438

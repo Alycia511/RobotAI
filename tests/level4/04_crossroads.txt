@@ -1,0 +1,10 @@
+; level4/04_crossroads: Four corridors meet in one cell. Every robot must cross it.
+###########
+#B...#...4#
+#....#....#
+#1...#....#
+###.....###
+#....#...3#
+#....#....#
+#2..A#C..D#
+###########

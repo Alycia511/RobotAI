@@ -1,0 +1,12 @@
+; b05: 1 robot, 2 orders, capacity 1, orders arrive over time. 5 doors.
+#############
+#...#...#...#
+#.X.+...+.Q.#
+#...#..Y#O..#
+##.###+###++#
+#...........#
+#.1.........#
+#############
+order X from 5
+order Y from 21
+max_steps 310

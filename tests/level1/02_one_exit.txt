@@ -1,0 +1,8 @@
+; level1/02_one_exit: Three robots leave the canteen through ONE narrow exit, all at once.
+###########
+#...A.B.C.#
+#.........#
+#####.#####
+#.........#
+#..1.2.3..#
+###########

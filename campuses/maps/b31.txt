@@ -1,0 +1,27 @@
+; b31: 2 robots, 10 orders, capacity 2, orders arrive over time. 13 doors.
+#################
+#...#...#...#...#
+#O..#KO.#...#W..#
+#Z..+...#...#...#
+##+####+#+#+###+#
+#...............#
+#+#####+###+#.###
+#V..#E..#...#...#
+#...#O..+...#...#
+#...#...#...#...#
+#++##.###.###.#+#
+#...............#
+#.1.....2.......#
+#################
+order E from 1
+order E from 18
+order V from 25
+order W from 43
+order E from 45
+order K from 52
+order E from 54
+order V from 64
+order V from 84
+order W from 106
+capacity 2
+max_steps 695

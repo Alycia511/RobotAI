@@ -1,0 +1,6 @@
+; level1/03_face_to_face: Each robot's order is right behind the other robot.
+#########
+#.......#
+#B.1.2.A#
+#.......#
+#########

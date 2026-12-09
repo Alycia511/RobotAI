@@ -1,0 +1,25 @@
+; b80: 4 robots, 6 orders, capacity 2, some orders are for one robot only. 14 doors.
+#################
+#...#...#...#...#
+#...#...+...#...#
+#...#O.Y#...#..L#
+#+###+#+#.#####+#
+#...............#
+#+###+#+##+###.##
+#...+...#E..#RRR#
+#...#...#...#RRR#
+#O..#...#...#RRR#
+###+###+#+###.###
+#...............#
+####+############
+#...............#
+#...1.....2.3.4.#
+#################
+order E
+order E robot 2
+order E robot 2
+order L
+order L robot 1
+order L robot 3
+capacity 2
+max_steps 358

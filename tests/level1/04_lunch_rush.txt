@@ -1,0 +1,11 @@
+; level1/04_lunch_rush: Four robots, four orders, everyone leaves at once and the routes cross.
+#############
+#D.........C#
+#...........#
+#....###....#
+#...........#
+#B.........A#
+#####.#.#####
+#...........#
+#..1.2.3.4..#
+#############

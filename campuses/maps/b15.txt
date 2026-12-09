@@ -1,0 +1,18 @@
+; b15: 3 robots, 5 orders, capacity 2, orders arrive over time. 6 doors.
+###################
+#.....#....b#.....#
+#..I..+E....#....L#
+#+########+##+#####
+#.................#
+##############++###
+#.................#
+#.................#
+#...1.....2...3...#
+###################
+order E from 9
+order E from 12
+order E from 16
+order L from 29
+order E from 37
+capacity 2
+max_steps 386

@@ -1,0 +1,22 @@
+; b83: 3 robots, 9 orders, capacity 1, orders arrive over time, some orders are for one robot only. 11 doors.
+#########################
+#RRRRR#..O..#...O.#J....#
+#RRRRR+.....#..K..#.....#
+#++############+#####+###
+#.....#.....#.M...#.Y...#
+#.G...#..V..+.....+..O..#
+#+###+##+########.###+###
+#.......................#
+#.......................#
+#...........1.2.3.......#
+#########################
+order Y robot 1 from 6
+order M from 9
+order K from 11
+order V robot 3 from 14
+order M from 19
+order Y from 24
+order K from 33
+order V robot 1 from 58
+order M from 63
+max_steps 458

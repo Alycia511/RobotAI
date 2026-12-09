@@ -1,0 +1,25 @@
+; b27: 2 robots, 8 orders, capacity 1, orders arrive over time, some orders are for one robot only. 14 doors.
+#########################
+#.....#.....#.....#.....#
+#...........#b....#.....#
+#.Z...#....G+...J.#.....#
+##++####+############+###
+#.....+...N.#.....#..M..#
+#.....#.....+.....#.....#
+#.....#.....#.....#.....#
+##+#####+######+####+#+##
+#.......................#
+############++###########
+#.......................#
+#.......................#
+#.........1.2...........#
+#########################
+order J robot 1 from 1
+order M robot 1 from 13
+order N from 47
+order N robot 1 from 56
+order G from 63
+order Z robot 2 from 82
+order Z robot 1 from 96
+order J from 122
+max_steps 798

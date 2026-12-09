@@ -1,0 +1,10 @@
+; level3/04_bikes_everywhere: Three robots, and bicycles parked in random places (they change with the seed).
+###############
+#1..#.....#..A#
+#...#.....#...#
+#2......#.....#
+#...#.....#..B#
+#3..#.....#...#
+#...#..#..#..C#
+###############
+random_bikes 3

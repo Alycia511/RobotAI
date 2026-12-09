@@ -1,0 +1,25 @@
+; b48: 4 robots, 8 orders, capacity 2, orders arrive over time, some orders are for one robot only. 9 doors.
+#####################
+#..B.#.b..#.........#
+#....+....#....#....#
+#....#..I.+....#...O#
+############.######+#
+#.C..#....#....#....#
+#....#....#....#....#
+#....+....#....#....#
+#+#####+######+####+#
+#...................#
+##+##################
+#...................#
+#...1...2.3.....4...#
+#####################
+order B from 3
+order B from 45
+order C from 45
+order B robot 2 from 46
+order B robot 1 from 57
+order I from 57
+order I robot 4 from 73
+order B robot 1 from 83
+capacity 2
+max_steps 656

@@ -1,0 +1,25 @@
+; b33: 3 robots, 8 orders, capacity 2, orders arrive over time. 8 doors.
+###################
+#.....#F....#...Q.#
+#.....#...........#
+#.....#.....#.....#
+#####+####.+##++###
+#.................#
+###+###.#######+###
+#.....#...J.#..O..#
+#...........+.....#
+#.....#....b#.....#
+###.###.#########+#
+#.................#
+#.1.....2.......3.#
+###################
+order F from 8
+order J from 8
+order J from 18
+order F from 41
+order F from 44
+order Q from 63
+order J from 69
+order F from 85
+capacity 2
+max_steps 555

@@ -1,0 +1,7 @@
+; level3/02_cart_appears: The way is clear at the start. At step 4 a cleaning cart is parked in the corridor.
+#################
+#1.............A#
+#.#############.#
+#...............#
+#################
+surprise cart 10 1 from 4

@@ -1,0 +1,12 @@
+; b60: 1 robot, 3 orders, capacity 1. 4 doors.
+#########
+#.M.#...#
+#...#F..#
+#++###++#
+#.......#
+#.....1.#
+#########
+order F
+order F
+order F
+max_steps 282

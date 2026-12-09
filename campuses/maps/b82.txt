@@ -1,0 +1,25 @@
+; b82: 3 robots, 8 orders, capacity 1, some orders are for one robot only. 8 doors.
+###################
+#...b.#.....#RRRRR#
+#.....#.....#RRRRR#
+#######+#####+##+##
+#.O...#.J..b#.....#
+#.....#.....+.O...#
+#####+#+##.########
+#.....#.....#...O.#
+#.....#..S..#..U..#
+###.#######+#+#####
+#.................#
+##.################
+#.................#
+#.1.........2...3.#
+###################
+order J
+order J robot 3
+order S robot 1
+order S robot 1
+order S robot 2
+order S robot 2
+order U robot 1
+order U robot 2
+max_steps 516

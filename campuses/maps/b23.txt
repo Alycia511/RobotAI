@@ -1,0 +1,23 @@
+; b23: 2 robots, 8 orders, capacity 2, orders arrive over time. 10 doors.
+#####################
+#....#.P..#....#..L.#
+#...O#....+..O.#....#
+#######+########+##+#
+#....#....#..O.#....#
+#O...#....#.........#
+###.###+#+#+##+#.##+#
+#...................#
+########+############
+#...................#
+#.....1.......2.....#
+#####################
+order P from 59
+order L from 63
+order L from 75
+order L from 88
+order L from 96
+order L from 100
+order L from 105
+order L from 116
+capacity 2
+max_steps 744

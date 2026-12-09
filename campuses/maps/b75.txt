@@ -1,0 +1,25 @@
+; b75: 4 robots, 7 orders, capacity 2, orders arrive over time, some orders are for one robot only. 15 doors.
+###################
+#....X+.G...#..T..#
+#.....#.....+..O..#
+#+########+##.#####
+#.................#
+##++#####.######+##
+#.....+.....#.....#
+#.....#.....+.....#
+####+#####++##.#+##
+#.................#
+############+###+##
+#.................#
+#.................#
+#.1.2...3.....4...#
+###################
+order X robot 4 from 10
+order X robot 2 from 15
+order X from 32
+order T from 36
+order X from 59
+order X from 64
+order X robot 3 from 69
+capacity 2
+max_steps 521

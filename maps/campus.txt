@@ -1,0 +1,18 @@
+; campus: an example JC campus. Canteen at the bottom, classrooms, a library, labs and the staff room (R).
+; Doors close at random (try --seed 1, 2, 3 ...) and two bicycles are parked somewhere new every time.
+########################
+#.....#.........#......#
+#..A..+....O....+...B..#
+#.....#.........#......#
+###+###..RRRRR..###+####
+#......................#
+#......................#
+###+######.###.#####+###
+#......#.......#.......#
+#..D...+.......+...C...#
+#......#.......#.......#
+#####+####+#+####+######
+#.......1..2..3..4.....#
+########################
+random_doors 0.3
+random_bikes 2

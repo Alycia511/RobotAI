@@ -1,0 +1,19 @@
+; b63: 2 robots, 3 orders, capacity 2, orders arrive over time. 10 doors.
+#############
+#.GO#...#Y..#
+#...#O.T#...#
+#+####+####+#
+#...........#
+#+####+####+#
+#..N+.B.+...#
+#...#O..#K..#
+###+##.###+##
+#...........#
+#...........#
+#.......1.2.#
+#############
+order G from 1
+order T from 24
+order B from 32
+capacity 2
+max_steps 322

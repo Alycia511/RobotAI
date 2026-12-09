@@ -1,0 +1,18 @@
+; b17: 1 robot, 6 orders, capacity 2, orders arrive over time. 6 doors.
+#############
+#..O+.O.#...#
+#K..#..W#..M#
+##++##.###+##
+#....b......#
+#+######+####
+#...........#
+#.........1.#
+#############
+order M from 18
+order W from 87
+order W from 107
+order K from 110
+order M from 128
+order K from 131
+capacity 2
+max_steps 739

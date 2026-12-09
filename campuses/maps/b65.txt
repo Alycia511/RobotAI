@@ -1,0 +1,19 @@
+; b65: 2 robots, 6 orders, capacity 1, orders arrive over time. 3 doors.
+################
+#G...#..S.#....#
+#....#....#..D.#
+#....#.........#
+####+#+######+##
+#..............#
+#####.##########
+#..............#
+#..............#
+#.......1...2..#
+################
+order D from 11
+order D from 23
+order G from 26
+order D from 43
+order S from 48
+order G from 68
+max_steps 588

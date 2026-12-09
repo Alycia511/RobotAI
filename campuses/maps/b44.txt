@@ -1,0 +1,28 @@
+; b44: 3 robots, 11 orders, capacity 3, orders arrive over time, some orders are for one robot only. 16 doors.
+#########################
+#.....+RRRRR+.....#.....#
+#.....#RRRRR#.....#.....#
+##+#+##+########+###.####
+#.......................#
+###+###+######+#####+####
+#F....+.....#.....+...C.#
+#.....#.....#.....#.....#
+#+########+#####+####.###
+#b......................#
+######################+##
+#.......................#
+#.............1.2...3...#
+#########################
+order C
+order C from 9
+order C from 52
+order C from 65
+order C robot 1 from 87
+order F robot 2 from 100
+order C robot 3 from 104
+order C robot 3 from 126
+order C from 135
+order F from 135
+order C robot 2 from 139
+capacity 3
+max_steps 800

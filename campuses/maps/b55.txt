@@ -1,0 +1,12 @@
+; b55: 2 robots, 2 orders, capacity 1, orders arrive over time. 3 doors.
+#############
+#...#..I+..M#
+#S..#...#...#
+#...#...#...#
+###+#+####.##
+#...........#
+#...1.2.....#
+#############
+order S from 3
+order S from 7
+max_steps 249

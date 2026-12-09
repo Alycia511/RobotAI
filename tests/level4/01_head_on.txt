@@ -1,0 +1,6 @@
+; level4/01_head_on: Two robots, one narrow corridor, opposite directions. Someone must give way.
+###################
+#.....#######.....#
+#.1...........2.A.#
+#..B..###.###.....#
+###################

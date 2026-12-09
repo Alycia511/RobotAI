@@ -1,0 +1,32 @@
+; b84: 4 robots, 9 orders, capacity 2, orders arrive over time, some orders are for one robot only. 16 doors.
+###################
+#RRRRR#.....#.....#
+#RRRRR#.....#.....#
+#RRRRR#.....#.....#
+####+###++#########
+#.....#.....#.....#
+#.....#.....#.....#
+#.........J.#O....#
+##+########+####+##
+#.................#
+####+##+#####+#+###
+#.....#.....#....F#
+#.....#.....+.O...#
+#...O.#.V...#.....#
+#+###+#+#######+###
+#.................#
+############+######
+#.................#
+#...1...2.3.....4.#
+###################
+order V robot 1 from 10
+order F robot 4 from 14
+order J from 15
+order F robot 2 from 18
+order F from 32
+order J robot 1 from 35
+order J robot 1 from 44
+order F robot 3 from 53
+order J robot 4 from 55
+capacity 2
+max_steps 502

@@ -1,0 +1,12 @@
+; b58: 2 robots, 2 orders, capacity 1, orders arrive over time. 4 doors.
+################
+#.E..#U.....O..#
+#....#....#M...#
+#+#####++##+####
+#..............#
+#..............#
+#.1.2..........#
+################
+order U from 9
+order M from 14
+max_steps 258

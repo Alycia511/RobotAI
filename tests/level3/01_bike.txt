@@ -1,0 +1,6 @@
+; level3/01_bike: A bicycle (b) blocks the short corridor. It is NOT on the floor plan.
+###############
+#1.....b.....A#
+#.###########.#
+#.............#
+###############

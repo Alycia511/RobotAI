@@ -1,0 +1,11 @@
+; level4/02_back_out: Both robots take the narrow corridor. The door at its end is closed: both must turn back.
+##################
+#12..............#
+#.##############.#
+#.##############.#
+#.##############.#
+#.#....A.B.....#.#
+#.+............+.#
+#.#............#.#
+##################
+closed 1

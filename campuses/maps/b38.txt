@@ -1,0 +1,27 @@
+; b38: 4 robots, 6 orders, capacity 2, orders arrive over time, some orders are for one robot only. 14 doors.
+#############
+#...#RRR#...#
+#...#RRR#..O#
+#...#RRR#.b.#
+#####+###+###
+#...#...#...#
+#...+...#...#
+#...#...#..Q#
+##+##..####.#
+#...b.......#
+#++##+#+#+###
+#...#...#...#
+#...#I..#...#
+#....O..+...#
+##++##+####+#
+#...........#
+#.1.2...3.4.#
+#############
+order I robot 4 from 13
+order Q robot 1 from 15
+order I robot 3 from 25
+order I robot 4 from 27
+order I from 29
+order Q robot 4 from 30
+capacity 2
+max_steps 317

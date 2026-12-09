@@ -1,0 +1,45 @@
+{
+  "name": "Robot fleet challenge (sandbox)",
+  // Published image (build and push with environment/docker/build_and_push.sh). Keep the same name here, in initializeCommand
+  // below, and in the other package's devcontainer.json.
+  "image": "ghcr.io/thanhlecongg/jc-workshop:1.0",
+  "remoteUser": "student",
+
+  // Runs on the student's computer before the container starts. After a Git download there is no .env file
+  // (it is never uploaded), and the container needs one, so this creates a placeholder. The real key is pasted
+  // there on the workshop day. Works on Windows and Mac (it only needs Docker). It never overwrites an existing .env.
+  "initializeCommand": [
+    "docker", "run", "--rm", "-v", "${localWorkspaceFolder}:/w", "--entrypoint", "sh", "ghcr.io/thanhlecongg/jc-workshop:1.0",
+    "-c", "[ -f /w/.env ] || printf 'OPENROUTER_API_KEY=paste-your-key-here\\n' > /w/.env"
+  ],
+
+  // The key comes from the .env file in this folder (OPENROUTER_API_KEY=...). Keep it private.
+  // Sandbox limits: no extra Linux powers, no privilege escalation, limited processes. No Docker socket is shared.
+  "runArgs": [
+    "--env-file", "${localWorkspaceFolder}/.env",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    // Needed so Codex's own read-only sandbox can start inside the container (so it must ASK before writing files).
+    // Trade-off: this drops Docker's default syscall filter. Other limits stay (no extra Linux powers, non-root, no Docker socket).
+    "--security-opt=seccomp=unconfined",
+    "--pids-limit=512"
+  ],
+
+  // Make the folder a git repo on first start, so every change can be reviewed and undone.
+  "postCreateCommand": "[ -d .git ] || (git init -q && git add -A && git commit -q -m 'Starting point')",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [],  // none needed: the AI agent is the Codex CLI, started by typing `codex` in the terminal
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"],
+        "telemetry.telemetryLevel": "off",
+        "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true },
+        "git.openRepositoryInParentFolders": "never",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

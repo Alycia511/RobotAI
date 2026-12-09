@@ -1,0 +1,33 @@
+; b93: 4 robots, 12 orders, capacity 3, orders arrive over time, some orders are for one robot only. 16 doors.
+#########################
+#....K#.....#.....#b....#
+#.....#.....#.....+.N...#
+#+#####.#####.+#######+##
+#.......................#
+##+######+#######+#####+#
+#.....#J....#.....#.....#
+#..O..#..O..#.....#.....#
+######################+##
+#.....#RRRRR#OQ.........#
+#.....+RRRRR#.....#....A#
+#####+##+#####+######+###
+#.......................#
+#########+####+##########
+#.......................#
+#.......................#
+#.....1...2.3.........4.#
+#########################
+order J robot 2 from 8
+order N from 8
+order N from 16
+order A from 44
+order K from 53
+order K robot 2 from 90
+order N robot 4 from 91
+order J robot 3 from 100
+order J robot 4 from 147
+order K from 158
+order Q robot 2 from 165
+order J robot 3 from 170
+capacity 3
+max_steps 972

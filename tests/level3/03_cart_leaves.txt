@@ -1,0 +1,9 @@
+; level3/03_cart_leaves: A cleaning cart blocks the ONLY way until step 20. Do not give up and do not wander off forever.
+###########
+#1........#
+#.........#
+#####.#####
+#.........#
+#........A#
+###########
+surprise cart 5 3 until 20

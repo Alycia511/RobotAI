@@ -1,0 +1,30 @@
+; b45: 4 robots, 10 orders, capacity 1, orders arrive over time, some orders are for one robot only. 19 doors.
+#########################
+#.....#.....#RRRRR+.....#
+#.....#.....#RRRRR#.....#
+#...A.#.....#RRRRR#.....#
+##+##+#+#########.####+##
+#.......................#
+###++####..###+####+#+###
+#...L.#.....#...Z.#.....#
+#.....#.....#.....#.....#
+#.....#...O.+.....#..b..#
+###################++####
+#.....#.....#.....#..O..#
+#O....#.....#.....#..P..#
+#...M.#.....#.....#...b.#
+#+#+####+##+####+####+###
+#.......................#
+#.1.....2.........3...4.#
+#########################
+order M
+order M robot 4 from 5
+order M from 20
+order P from 27
+order L from 61
+order P robot 2 from 69
+order A robot 3 from 70
+order P robot 4 from 79
+order A from 89
+order Z from 89
+max_steps 606

@@ -1,0 +1,12 @@
+; level5/tell_your_friends: Robot 1 sees right away that door 1 is closed. For robot 2, door 1 is the end of a
+; long dead-end corridor. If robot 1 tells robot 2, robot 2 never walks down it. The time limit is tight.
+#######################
+#2.................+..#
+#.##################..#
+#.#.............1##.A.#
+#.#...............+.B.#
+#.#...........#####...#
+#.....................#
+#######################
+closed 1
+max_steps 50

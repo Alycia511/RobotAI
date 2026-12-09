@@ -1,0 +1,10 @@
+; level2/03_dead_end: The short way is a narrow corridor, and the door at its end is closed. Turn back and do not come back.
+################
+#1.............#
+#.############.#
+#.############.#
+#.#..........#.#
+#.+....A.....+.#
+#.#..........#.#
+################
+closed 1

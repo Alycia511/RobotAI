@@ -1,0 +1,27 @@
+; b87: 2 robots, 8 orders, capacity 2, some orders are for one robot only. 13 doors.
+################
+#....#....#RRRR#
+#....#VO..+RRRR#
+#....#....#RRRR#
+##.####+###+####
+#..............#
+##+###++####+###
+#....#....#..b.#
+#........O#....#
+#....#.B..+....#
+####+####+#+##+#
+#..............#
+#########+######
+#..............#
+#...1...2......#
+################
+order B robot 2
+order V
+order V
+order V
+order V
+order V
+order V
+order V robot 1
+capacity 2
+max_steps 486

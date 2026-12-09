@@ -1,0 +1,19 @@
+; b13: 3 robots, 4 orders, capacity 2, orders arrive over time. 10 doors.
+#############
+#...#.Z.#...#
+#..E...O+.I.#
+#+###.+####.#
+#...........#
+#+#####.###+#
+#.H.+bV.#O.N#
+#...#..O....#
+##++###.##++#
+#...........#
+#...1.2...3.#
+#############
+order I from 5
+order V from 22
+order H from 23
+order V from 24
+capacity 2
+max_steps 289

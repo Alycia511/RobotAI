@@ -1,0 +1,25 @@
+; b100: 4 robots, 9 orders, capacity 1, orders arrive over time. 16 doors.
+#####################
+#....#....#....#....#
+#....+Q...#H...+.b..#
+#+##+##+######+###+##
+#...................#
+####.#+#####.###+####
+#.N..#....#....+RRRR#
+#....+....#....#RRRR#
+#+#######+##+####+###
+#b..................#
+#####+###############
+#...................#
+#.1...2.......3...4.#
+#####################
+order Q from 2
+order N from 13
+order Q from 23
+order Q from 29
+order H from 34
+order Q from 40
+order N from 47
+order Q from 54
+order Q from 80
+max_steps 552
