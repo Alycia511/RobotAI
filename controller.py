@@ -265,6 +265,15 @@ def decide(view):
     no_progress_steps = max(0, view.step - last_progress)
     view.memory["no_progress_steps"] = no_progress_steps
 
+    # Remember where this robot has just been, so a yield/retreat cannot bounce
+    # straight back into a cell it only just left (an endless two-cell loop).
+    recent = [tuple(p) for p in view.memory.get("recent_own_positions", [])]
+    if not recent or recent[-1] != position:
+        recent.append(position)
+    view.memory["recent_own_positions"] = [list(p) for p in recent[-3:]]
+    # Everything except the current cell is off-limits for a retreat.
+    recently_left = set(recent[:-1])
+
     # Other occupied cells are anonymous moving obstacles. Use the last two
     # positions to estimate their next cell.
     current_positions = {tuple(p) for p in view.robots.values()}
@@ -354,8 +363,13 @@ def decide(view):
                     retreat_options.append(tuple(previous))
                 retreat_options.extend((view.pos[0] + dx, view.pos[1] + dy)
                                        for dx, dy in MOVES.values())
-                for cell in retreat_options:
+                # Prefer a cell we have not just left (avoids a two-cell
+                # bounce). If none exists, fall back to any safe retreat so a
+                # head-on stand-off in a one-wide corridor still resolves.
+                for forbidden in (recently_left, set()):
+                  for cell in retreat_options:
                     if (cell != tuple(view.pos) and cell not in other_positions
+                            and cell not in forbidden
                             and abs(cell[0] - blocked_cell[0]) + abs(cell[1] - blocked_cell[1]) > 1
                             and allowed(view, *cell, closed, obstacles, other_positions)
                             and not view.too_close(*cell)):
