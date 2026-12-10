@@ -369,6 +369,11 @@ def decide(view):
                 for forbidden in (recently_left, set()):
                   for cell in retreat_options:
                     if (cell != tuple(view.pos) and cell not in other_positions
+                            # Do not retreat next to another robot: a peer may
+                            # step into that cell at the same time (retreats
+                            # bypass the usual plan check), which collides.
+                            and all(abs(cell[0] - p[0]) + abs(cell[1] - p[1]) > 1
+                                    for p in other_positions)
                             and cell not in forbidden
                             and abs(cell[0] - blocked_cell[0]) + abs(cell[1] - blocked_cell[1]) > 1
                             and allowed(view, *cell, closed, obstacles, other_positions)
