@@ -392,6 +392,7 @@ def decide(view):
                             view.memory["last_position"] = list(view.pos)
                             view.memory["previous_target"] = list(cell)
                             view.memory.pop("route", None)
+                            view.memory["retreat_cooldown"] = True
                             send_plan(view, [cell])
                             return retreat
             view.memory["route"] = []
@@ -485,6 +486,11 @@ def decide(view):
                     and not plans.get(other, {}).get("route")):
                 send_plan(view, route, yielding=True)
                 return "wait"
+    # After a retreat, wait one step so peers learn our new cell before we
+    # move again; a retreat announcement is otherwise easy to misread.
+    if view.memory.pop("retreat_cooldown", False):
+        send_plan(view, route, yielding=True)
+        return "wait"
     if not view.too_close(x, y):
         view.memory["last_position"] = list(view.pos)
         view.memory["previous_target"] = [x, y]
