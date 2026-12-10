@@ -333,13 +333,20 @@ def decide(view):
         # to the robot closer to a branching cell (the one likely to clear the
         # narrow section sooner). Equal distances use position as a stable tie.
         direct_route = find_path(view, closed, obstacles) or []
-        blocked_cell = direct_route[0] if direct_route else None
-        if blocked_cell in current_positions:
+        # The blocker is not always the very next cell: in a single-exit room it
+        # can be several cells ahead on the physical path. Find the first
+        # occupied cell along that path so the yield/retreat rule still fires.
+        blocked_cell = next((c for c in direct_route if c in current_positions), None)
+        if blocked_cell is not None:
             mine = distance_to_junction(view, tuple(view.pos), closed, obstacles)
             theirs = distance_to_junction(view, blocked_cell, closed, obstacles)
             # The robot closest to a branching cell can clear the corridor
             # with fewer moves, so it yields first. Position breaks equal ties.
-            yield_turn = mine < theirs or (mine == theirs and tuple(view.pos) > blocked_cell)
+            # A robot stuck here for several steps also yields, so a mutual
+            # stand-off (everyone waiting on everyone) always breaks and lets
+            # the fleet move again instead of freezing until time runs out.
+            yield_turn = (mine < theirs or (mine == theirs and tuple(view.pos) > blocked_cell)
+                          or no_progress_steps >= STUCK_RECOVERY_AFTER)
             if yield_turn:
                 previous = view.memory.get("last_position")
                 retreat_options = []
