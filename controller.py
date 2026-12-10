@@ -474,6 +474,17 @@ def decide(view):
     x, y = target
     view.memory["route"] = [list(p) for p in route]
     view.memory["route_goal"] = tuple(view.goal)
+    # Deterministic tie-break: if this robot was standing still last step and a
+    # lower-numbered robot is next to the cell it is about to enter (and has no
+    # route of its own announced), that robot may be starting into the same cell
+    # at the same time. Wait one step so only one robot claims the cell.
+    if view.memory.get("last_position") == list(view.pos):
+        for other, opos in view.robots.items():
+            if (other < view.me and opos != tuple(view.pos)
+                    and abs(opos[0] - x) + abs(opos[1] - y) == 1
+                    and not plans.get(other, {}).get("route")):
+                send_plan(view, route, yielding=True)
+                return "wait"
     if not view.too_close(x, y):
         view.memory["last_position"] = list(view.pos)
         view.memory["previous_target"] = [x, y]
