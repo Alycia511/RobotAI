@@ -1,25 +1,21 @@
-"""Your robot's brain: the robot you finished in the workshop. EVERY robot in the fleet runs this file
-(each robot gets its own copy, so its global variables are its own).
+"""The fleet's brain. EVERY robot in the fleet runs this file (each robot gets its own copy,
+so its global variables are its own).
 
 decide(view) is called once per step for each robot. It must return one of:
   "up", "down", "left", "right", "wait"
 
-What this workshop robot already does:
-  - finds the shortest route around walls (#) and carts (O) with BFS (breadth-first search)
-  - never enters a restricted area (R)
-  - never ends a step on or next to a walking person: it waits or steps aside
-
-What it does NOT do yet (that is the challenge, see CHALLENGE.md):
-  - it ignores the other robots, so they crash into each other
-  - it forgets a closed door as soon as it cannot see it any more, so it can walk back and forth forever
-  - it never tells the other robots what it saw, and it never reads view.inbox
-  - it has no rule for who goes first in a narrow corridor
+What each robot does:
+  - finds the shortest route around walls (#), carts (O) and closed doors with BFS
+  - never enters a restricted area (R) or ends a step on/next to a person
+  - remembers closed doors it has seen and shares them with the fleet
+  - shares its route (view.send) and reads peers' routes (view.inbox) to avoid
+    collisions, and yields/retreats so single-exit corridors do not deadlock
 
 Many orders (the campuses): the kitchen hands a robot at its dock the next orders automatically and view.goal
 is where to go. Want to choose orders yourself? Add the line  AUTO_TAKE = False  and call view.take(...).
 
-Want to use YOUR OWN workshop robot instead? Copy your workshop controller.py over this file:
-the old helpers (view.pos, view.goal, view.is_blocked, view.is_cart, view.is_restricted, view.too_close) still work.
+The old workshop helpers (view.pos, view.goal, view.is_blocked, view.is_cart,
+view.is_restricted, view.too_close) still work.
 """
 from collections import deque
 
@@ -29,13 +25,8 @@ STUCK_RECOVERY_AFTER = 4
 
 def send_plan(view, route=(), yielding=False):
     """Broadcast current position and intended future cells."""
-    wait_streak = view.memory.get("wait_streak", 0)
-    wait_streak = 0 if route else wait_streak + 1
-    view.memory["wait_streak"] = wait_streak
     view.send({"kind": "route_plan", "step": view.step,
                "pos": list(view.pos), "route": [list(p) for p in route],
-               "wait_streak": wait_streak,
-               "no_progress": view.memory.get("no_progress_steps", 0),
                "yielding": bool(yielding),
                "doors": dict(view.memory.get("door_states", {})),
                "obstacles": list(view.memory.get("known_obstacles", []))})
@@ -177,7 +168,7 @@ def match_positions(previous_positions, current_positions, older_positions=()):
                     cost = distance * 10 + prediction_error
                 pairs.append((cost, old, current))
     pairs.sort()
-    used_old, used_current, predicted = set(), set(), set()
+    used_old, used_current = set(), set()
     matches = {}
     for _, old, current in pairs:
         if old in used_old or current in used_current:
@@ -312,7 +303,6 @@ def decide(view):
 
     static_block = any(not allowed(view, *cell, closed, obstacles) for cell in route)
     next_blocked = bool(route and route[0] in current_positions)
-    blocked_by_robot = next_blocked
     blocker = view.robot_at(*route[0]) if route and next_blocked else None
     # Lower-numbered robots keep the right of way. If a higher-numbered robot
     # blocks them, wait only if its announced destination has an alternate path
@@ -447,7 +437,7 @@ def decide(view):
         send_plan(view, route, yielding=conflict_step is not None)
         return "wait"
 
-    if blocked_by_robot and route:
+    if next_blocked and route:
         # Announce the replacement route first. Other robots receive it next
         # step, before this robot starts moving along the changed path.
         view.memory["route"] = [list(p) for p in route]
